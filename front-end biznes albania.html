@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Biznes Albania | Platforma e Regjistrimit të Bizneseve</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fc 0%, #eef2f8 100%);
+            color: #1a2c3e;
+            line-height: 1.5;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c6e9e;
+            border-radius: 10px;
+        }
+
+        /* main container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* header */
+        .hero-header {
+            background: linear-gradient(98deg, #0b2b3b 0%, #144e6b 100%);
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo-area h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .logo-area p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 0.25rem;
+        }
+        .badge-status {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .badge-status i {
+            margin-right: 6px;
+        }
+
+        /* cards and layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.6rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 1.6rem;
+            padding: 1.6rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #eef2f8;
+            padding-bottom: 1rem;
+            margin-bottom: 1.3rem;
+        }
+        .card-header i {
+            font-size: 2rem;
+            color: #1f6e9c;
+        }
+        .card-header h3 {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #0f3b4f;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f4f9;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary {
+            background: #1f6e9c;
+            color: white;
+            box-shadow: 0 2px 6px rgba(31,110,156,0.3);
+        }
+        .btn-primary:hover {
+            background: #0e5a83;
+            transform: scale(0.97);
+        }
+        .btn-outline {
+            border: 1px solid #cbd5e1;
+            background: white;
+        }
+        .btn-outline:hover {
+            background: #eef2ff;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            font-weight: 500;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 5px;
+            color: #2c5a74;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid #cbd5e1;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            transition: 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1f6e9c;
+            box-shadow: 0 0 0 3px rgba(31,110,156,0.2);
+        }
+        .result-box {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            border-left: 4px solid #1f6e9c;
+        }
+        .recommend-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin-bottom: 0.7rem;
+            border: 1px solid #e2edf2;
+        }
+        .flex-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        hr {
+            margin: 1rem 0;
+            border-color: #e9edf2;
+        }
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e293b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: opacity 0.3s;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #5b7f95;
+        }
+        @media (max-width: 700px) {
+            .app-container {
+                padding: 1rem;
+            }
+            .hero-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 500;
+        }
+        .active-tab {
+            background: #1f6e9c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="hero-header">
+        <div class="logo-area">
+            <h1><i class="fas fa-building"></i> Biznes Albania</h1>
+            <p>Platforma zyrtare e regjistrimit & këshillimit ligjor</p>
+        </div>
+        <div class="badge-status">
+            <i class="fas fa-shield-alt"></i> Ligjet në fuqi 2026 | QKB + Tatime
+        </div>
+    </div>
+
+    <!-- User Session quick status / demo simulation -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+        <div><i class="fas fa-user-circle"></i> <strong>Përdoruesi Demo:</strong> <span id="userNameDisplay">Biznesmeni Shqiptar</span> 
+            <span class="badge-status" style="background:#e9f0f5; color:#1a4e6e; margin-left: 8px;"><i class="fas fa-check-circle"></i> I lidhur</span>
+        </div>
+        <div>
+            <button class="btn btn-outline" id="clearSessionBtn" style="background:white;"><i class="fas fa-sign-out-alt"></i> Dil (Demo)</button>
+        </div>
+    </div>
+
+    <!-- Main interactive modules -->
+    <div class="dashboard-grid">
+        <!-- Këshillim për formën ligjore (konsultimi kryesor) -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-balance-scale"></i>
+                <h3>Këshillim Ligjor<br><span style="font-size: 0.75rem;">Zgjidh formën e duhur</span></h3>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> Emri i biznesit (opsional)</label>
+                <input type="text" id="businessName" placeholder="Shembull: 'Tregtia Alba SH.P.K'">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-chart-line"></i> Kapitali fillestar (LEK)</label>
+                <input type="number" id="capitalInput" value="500000">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-users"></i> Numri i punonjësve (viti i parë)</label>
+                <input type="number" id="employeesInput" value="5">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-handshake"></i> Numri i partnerëve</label>
+                <input type="number" id="partnersInput" value="1">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-globe"></i> Investime të huaja?</label>
+                <select id="foreignInvest">
+                    <option value="false">Jo</option>
+                    <option value="true">Po</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-heart"></i> Jofitimprurëse?</label>
+                <select id="nonprofitSelect">
+                    <option value="false">Jo</option>
+                    <option value="true">Po</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="recommendBtn" style="width: 100%; justify-content: center;"><i class="fas fa-star-of-life"></i> Rekomando formën ligjore</button>
+            <div id="recommendationResult" class="result-box" style="display: none;">
+                <!-- Rezultatet do te shfaqen ketu -->
+            </div>
+        </div>
+
+        <!-- Gjenerim dokumentesh (Akt/Themelimi) -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-file-alt"></i>
+                <h3>Gjenerim Dokumentesh</h3>
+            </div>
+            <div class="form-group">
+                <label>Lloji i dokumentit</label>
+                <select id="docType">
+                    <option value="statute">Statut / Akt Themelimi (SHPK)</option>
+                    <option value="declaration">Deklaratë Identifikimi</option>
+                    <option value="taxDecl">Deklaratë Tatimore</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Emri i biznesit</label>
+                <input type="text" id="docBusinessName" placeholder="Emri i biznesit">
+            </div>
+            <div class="form-group">
+                <label>Qyteti / Lokacioni</label>
+                <input type="text" id="docLocation" value="Tiranë">
+            </div>
+            <div class="form-group" id="capitalDocGroup" style="display: block;">
+                <label>Kapitali (LEK) - për statut</label>
+                <input type="number" id="docCapital" value="100000">
+            </div>
+            <button class="btn btn-primary" id="generateDocBtn"><i class="fas fa-file-signature"></i> Gjenero dokument</button>
+            <div id="docPreview" class="result-box" style="display: none; background: #fff7e5; max-height: 250px; overflow: auto; font-family: monospace; white-space: pre-wrap;"></div>
+        </div>
+
+        <!-- Regjistrimi në QKB + Monitorim -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-arrow-right-to-bracket"></i>
+                <h3>Regjistrim QKB & Detyrime</h3>
+            </div>
+            <div class="form-group">
+                <label>Emri për regjistrim</label>
+                <input type="text" id="qkbName" placeholder="Emri i biznesit">
+            </div>
+            <div class="form-group">
+                <label>Forma ligjore (SHPK / SHA / etj)</label>
+                <input type="text" id="qkbForm" placeholder="SHPK">
+            </div>
+            <button class="btn btn-primary" id="prepareQkbBtn"><i class="fas fa-building-user"></i> Përgatit paketën QKB</button>
+            <div id="qkbPackage" class="result-box" style="display: none;"></div>
+            <hr>
+            <button class="btn btn-outline" id="checkDeadlinesBtn"><i class="fas fa-calendar-check"></i> Shiko afatet ligjore</button>
+            <div id="deadlinesList" class="result-box" style="display: none; font-size:0.8rem;"></div>
+        </div>
+    </div>
+
+    <!-- Konsultim me avokat & pagesa (llogaritje demo) -->
+    <div class="dashboard-grid">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-gavel"></i>
+                <h3>Konsultim me Avokat</h3>
+            </div>
+            <div class="form-group">
+                <label>Lloji i konsultimit</label>
+                <select id="consultType">
+                    <option value="standard">Standard (1 orë) - 5,000 LEK</option>
+                    <option value="specialized">Specializuar - 10,000 LEK</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="bookConsultBtn"><i class="fas fa-calendar-plus"></i> Planifiko konsultim</button>
+            <div id="consultResult" class="result-box" style="display: none;"></div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3>Fatura & Pagesa</h3>
+            </div>
+            <div class="form-group">
+                <label>Përshkrimi i shërbimit</label>
+                <input type="text" id="serviceDesc" placeholder="Regjistrim biznesi">
+            </div>
+            <div class="form-group">
+                <label>Shuma (LEK)</label>
+                <input type="number" id="amountDue" value="15000">
+            </div>
+            <button class="btn btn-primary" id="createInvoiceBtn"><i class="fas fa-file-invoice-dollar"></i> Krijo faturë</button>
+            <div id="invoiceDisplay" class="result-box" style="display: none;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-balance-scale"></i> Bazuar në Ligjin Nr.01/2011, Nr.9920/2008 & legjislacionin shqiptar.  
+        <i class="fas fa-lock"></i> Siguri me enkriptim AES-256 (demo frontend)
+    </footer>
+</div>
+
+<script>
+    // Helper notifikime
+    function showNotification(msg, isError = false) {
+        let note = document.createElement('div');
+        note.className = 'notification';
+        note.style.background = isError ? '#c2410c' : '#1f6e9c';
+        note.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${msg}`;
+        document.body.appendChild(note);
+        setTimeout(() => note.remove(), 3500);
+    }
+
+    // Simulimi i ML rekomandimeve (bazuar në logjikën e backend)
+    function getRecommendation(businessProfile) {
+        const capital = businessProfile.initial_capital || 0;
+        const employees = businessProfile.num_employees || 0;
+        const partners = businessProfile.num_partners || 1;
+        const foreign = businessProfile.has_foreign_investment;
+        const nonprofit = businessProfile.is_nonprofit;
+        
+        let scores = [];
+        // Formularët e përcaktuara sipas ligjit shqiptar
+        const forms = [
+            { name: "SHPK (Shoqëri me Përgjegjësi të Kufizuar)", minCap:100, minPart:1, maxPart:50, liability:"limited", desc:"Ideale për SME, përgjegjësi e kufizuar." },
+            { name: "SHA (Shoqëri Anonime)", minCap:10000000, minPart:2, maxPart:Infinity, liability:"limited", desc:"Për korporata të mëdha, aksione." },
+            { name: "Biznes Individual (Nëntregjistrim)", minCap:0, minPart:1, maxPart:1, liability:"unlimited", desc:"Përgjegjësi e pakufizuar, e thjeshtë." },
+            { name: "OJQ (Organizatë Jo-fitimprurëse)", minCap:0, minPart:3, maxPart:Infinity, liability:"limited", desc:"Jo-fitimprurëse, për qëllime shoqërore." },
+            { name: "SHPK e Thjeshtuar (Simplified LLC)", minCap:1, minPart:1, maxPart:5, liability:"limited", desc:"Për biznese të vogla, kapital 1 LEK." }
+        ];
+        
+        for (let f of forms) {
+            let score = 0;
+            if (capital >= f.minCap) score += 25; else score += 5;
+            if (partners >= f.minPart && partners <= (f.maxPart === Infinity ? 9999 : f.maxPart)) score += 30;
+            else if (partners === 1 && f.minPart === 1) score += 20;
+            if (nonprofit && f.name.includes("JO-fitimprurëse")) score += 35;
+            if (!nonprofit && !f.name.includes("JO-fitimprurëse")) score += 10;
+            if (foreign && (f.name.includes("SHA") || f.name.includes("SHPK"))) score += 15;
+            if (employees < 10 && f.name.includes("Individual")) score += 20;
+            if (employees > 100 && f.name.includes("SHA")) score += 20;
+            scores.push({ ...f, score: Math.min(score, 98) });
+        }
+        scores.sort((a,b) => b.score - a.score);
+        return scores.slice(0,3);
+    }
+
+    // Rekomandimi kryesor
+    document.getElementById('recommendBtn').addEventListener('click', () => {
+        const capital = parseInt(document.getElementById('capitalInput').value) || 0;
+        const employees = parseInt(document.getElementById('employeesInput').value) || 0;
+        const partners = parseInt(document.getElementById('partnersInput').value) || 1;
+        const foreign = document.getElementById('foreignInvest').value === 'true';
+        const nonprofit = document.getElementById('nonprofitSelect').value === 'true';
+        const profile = {
+            initial_capital: capital,
+            num_employees: employees,
+            num_partners: partners,
+            has_foreign_investment: foreign,
+            is_nonprofit: nonprofit
+        };
+        const recs = getRecommendation(profile);
+        let html = `<div><strong><i class="fas fa-chart-simple"></i> Rekomandime të personalizuara:</strong></div>`;
+        recs.forEach((r, idx) => {
+            html += `<div class="recommend-item">
+                        <b>${idx+1}. ${r.name}</b><br>
+                        <span style="font-size:0.75rem;">Përputhshmëria: ${r.score}%</span><br>
+                        <span>📌 ${r.desc}</span><br>
+                        <span>💰 Kapitali minimal: ${r.minCap.toLocaleString()} LEK | 👥 Partnerë: ${r.minPart} - ${r.maxPart === Infinity ? 'pa kufi' : r.maxPart}</span>
+                     </div>`;
+        });
+        html += `<div class="flex-btns" style="margin-top:8px;"><i class="fas fa-gavel"></i> Bazuar në Ligjin Nr.01/2011</div>`;
+        const resultDiv = document.getElementById('recommendationResult');
+        resultDiv.innerHTML = html;
+        resultDiv.style.display = 'block';
+        showNotification("Rekomandimi u përgatit sipas formave ligjore shqiptare");
+    });
+
+    // Gjenerimi i dokumenteve (simulim shabllonesh nga backend)
+    document.getElementById('generateDocBtn').addEventListener('click', () => {
+        const docType = document.getElementById('docType').value;
+        let bizName = document.getElementById('docBusinessName').value || "Biznesi im";
+        let location = document.getElementById('docLocation').value || "Tiranë";
+        let capital = parseInt(document.getElementById('docCapital').value) || 100000;
+        const dateNow = new Date().toLocaleDateString('sq-AL');
+        let content = "";
+        if (docType === 'statute') {
+            content = `STATUTI I SHOQËRISË ME PËRGJEGJËSI TË KUFIZUAR\n\nNeni 1 (Emri): "${bizName}"\nNeni 2 (Objekti): Tregti, shërbime, aktivitete tregtare sipas legjislacionit shqiptar.\nNeni 3 (Kapitali): ${capital.toLocaleString()} LEK.\nNeni 4 (Administrimi): Administrator i vetëm.\nViti fiskal: 1 Janar - 31 Dhjetor.\nVendi: ${location}, Data: ${dateNow}\n\nNënshkrimet: ___________________`;
+        } else if (docType === 'declaration') {
+            content = `DEKLARATË PËR IDENTIFIKIM\n\nUnë, nënshkruari administrator i "${bizName}", deklaroj se të dhënat e paraqitura janë të sakta. Adresa e selisë: ${location}. Data: ${dateNow}\nDeklarues: __________________`;
+        } else {
+            content = `DEKLARATË FILLESTARE TATIMORE\nEmri i biznesit: ${bizName}\nNIPT (në pritje): TBA\nData fillimit: ${dateNow}\nSistemi tatimor: TVSH 20%\nPunonjës: 1-5\nDetyrimet sipas Ligjit 9920/2008\nVendi: ${location}`;
+        }
+        const previewDiv = document.getElementById('docPreview');
+        previewDiv.style.display = 'block';
+        previewDiv.innerHTML = `<strong><i class="fas fa-file-pdf"></i> Dokumenti i gjeneruar:</strong><br><pre style="white-space:pre-wrap; font-family:monospace;">${content}</pre><div class="flex-btns"><button class="btn btn-outline" id="copyDocBtn">Kopjo tekstin</button></div>`;
+        document.getElementById('copyDocBtn')?.addEventListener('click', () => {
+            navigator.clipboard.writeText(content);
+            showNotification("Dokumenti u kopjua në clipboard!");
+        });
+        showNotification("Dokumenti u gjenerua në përputhje me legjislacionin!");
+    });
+
+    // QKB simulim
+    document.getElementById('prepareQkbBtn').addEventListener('click', () => {
+        let biz = document.getElementById('qkbName').value || "Biznes Demo";
+        let form = document.getElementById('qkbForm').value || "SHPK";
+        let packageInfo = {
+            business_name: biz,
+            legal_form: form,
+            qkb_office: "Zyra Qendrore, Tiranë",
+            estimated_days: form === "SHA" ? 12 : 6,
+            registration_fee: form === "SHA" ? 15000 : 4500,
+            documents: ["Akt themelimi", "Statuti", "Deklarata e themeluesve", "Dëshmi adrese"]
+        };
+        let html = `<strong>📦 Paketa për QKB</strong><br>
+                    Biznesi: ${packageInfo.business_name}<br>
+                    Forma: ${packageInfo.legal_form}<br>
+                    Zyra: ${packageInfo.qkb_office}<br>
+                    Koha e përpunimit: ${packageInfo.estimated_days} ditë<br>
+                    Tarifa regjistrimi: ${packageInfo.registration_fee.toLocaleString()} LEK<br>
+                    📄 Dokumente: ${packageInfo.documents.join(', ')}<br>
+                    <i class="fas fa-info-circle"></i> Pas pagesës, aplikimi dërgohet automatikisht.`;
+        let qDiv = document.getElementById('qkbPackage');
+        qDiv.innerHTML = html;
+        qDiv.style.display = 'block';
+        showNotification("Paketa për QKB u përgatit sipas ligjit 04/2015");
+    });
+
+    // Afatet ligjore (monitorim)
+    document.getElementById('checkDeadlinesBtn').addEventListener('click', () => {
+        const deadlines = [
+            { name: "Raporti Vjetor", deadline: "30 Qershor 2026", penalty: "Gjobë 30,000-100,000 LEK" },
+            { name: "Deklarata Tatimore Tremujore", deadline: "20 Prill 2026", penalty: "Gjobë 10,000-50,000 LEK" },
+            { name: "TVSH (deklarata mujore)", deadline: "20 i çdo muaji", penalty: "5% e TVSH-së së padeklaruar" },
+            { name: "Sigurimet Shoqërore", deadline: "15 i muajit pasardhës", penalty: "Gjobë 10,000 LEK + kamatë" }
+        ];
+        let html = `<strong>⚠️ Detyrimet e afërta ligjore</strong><ul style="margin-top:8px; padding-left:1rem;">`;
+        deadlines.forEach(d => {
+            html += `<li><b>${d.name}</b>: ${d.deadline}<br><span style="font-size:0.7rem;">Gjoba: ${d.penalty}</span></li>`;
+        });
+        html += `</ul><small>Referenca: Ligji 9920/2008 & VKM 230/2021</small>`;
+        document.getElementById('deadlinesList').innerHTML = html;
+        document.getElementById('deadlinesList').style.display = 'block';
+    });
+
+    // Konsultim me avokat (demo)
+    document.getElementById('bookConsultBtn').addEventListener('click', () => {
+        const consType = document.getElementById('consultType').value;
+        let fee = consType === 'standard' ? 5000 : 10000;
+        let consultId = "CONS-" + Math.floor(Math.random()*10000);
+        let html = `<i class="fas fa-calendar-check"></i> Konsultimi u planifikua!<br>
+                    ID: ${consultId}<br>
+                    Avokat i specializuar: Adv. Artan Kola<br>
+                    Data: ${new Date(Date.now() + 86400000*2).toLocaleDateString()} në ora 10:00<br>
+                    Tarifa: ${fee.toLocaleString()} LEK<br>
+                    Link takimi: https://consult.biznes.albania/meet/${consultId}<br>
+                    <button class="btn btn-outline" id="fakePaymentConsult" style="margin-top:8px;">Paguaj tani (demo)</button>`;
+        const consultDiv = document.getElementById('consultResult');
+        consultDiv.innerHTML = html;
+        consultDiv.style.display = 'block';
+        document.getElementById('fakePaymentConsult')?.addEventListener('click', () => {
+            showNotification(`Pagesa ${fee} LEK u simulua me sukses! Fatura do të dërgohet me email.`);
+        });
+    });
+
+    // Krijim fatura
+    document.getElementById('createInvoiceBtn').addEventListener('click', () => {
+        let service = document.getElementById('serviceDesc').value || "Shërbim biznesi";
+        let amount = parseFloat(document.getElementById('amountDue').value) || 10000;
+        let vat = amount * 0.2;
+        let total = amount + vat;
+        let invoiceId = "INV-" + new Date().toISOString().slice(0,10).replace(/-/g,'') + "-" + Math.floor(Math.random()*999);
+        let html = `<strong>🧾 FATURA</strong><br>
+                    Numri: ${invoiceId}<br>
+                    Data: ${new Date().toLocaleDateString()}<br>
+                    Shërbimi: ${service}<br>
+                    Nëntotali: ${amount.toLocaleString()} LEK<br>
+                    TVSH 20%: ${vat.toLocaleString()} LEK<br>
+                    <b>TOTALI: ${total.toLocaleString()} LEK</b><br>
+                    <i class="fas fa-qrcode"></i> Link pagese: https://pagesa.biznes.albania/pay/${invoiceId}<br>
+                    <button class="btn btn-outline" id="simulatePayment">Simulo pagesën</button>`;
+        let invDiv = document.getElementById('invoiceDisplay');
+        invDiv.innerHTML = html;
+        invDiv.style.display = 'block';
+        document.getElementById('simulatePayment')?.addEventListener('click', () => {
+            showNotification(`Pagesa për faturën ${invoiceId} u procesua me sukses! Transaksioni: TXN-${Math.floor(Math.random()*100000)}`);
+        });
+    });
+
+    // Demo clear session buton
+    document.getElementById('clearSessionBtn').addEventListener('click', () => {
+        showNotification("Ju jeni shkëputur (demo). Rifreskoni faqen për të rifilluar.", false);
+        setTimeout(() => location.reload(), 1000);
+    });
+
+    // Përshëndetje fillestare
+    setTimeout(() => showNotification("Platforma e Regjistrimit të Bizneseve - gati për t'ju ndihmuar!"), 800);
+</script>
+</body>
+</html>
